@@ -1,0 +1,21 @@
+@import "tailwindcss";
+.price-filter {
+  position: relative;
+  display: inline-block;
+}
+
+.filter-dropdown {
+  position: absolute;
+  background: white;
+  border: 1px solid #ddd;
+  padding: 10px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-dropdown input {
+  padding: 5px;
+  margin-bottom: 5px;
+}
