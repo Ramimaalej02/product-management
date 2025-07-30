@@ -5,11 +5,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../Contexts/AuthContext";
 import Table from "../components/table";
 
+import { useTheme } from "../Contexts/themes";
 export default function ClientList() {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { isLoggedIN } = useAuth();
+    const { darkMode } = useTheme();
   const navigate = useNavigate();
   const token = localStorage.getItem("token") || sessionStorage.getItem("token");
 
@@ -84,10 +86,12 @@ export default function ClientList() {
   }
 
   return (
-    <div className="container mx-auto mt-15 px-4 py-8">
-      <div className="bg-white rounded-lg">
-        <div className="px-6 py-4 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h2 className="text-2xl font-semibold text-gray-800">Clients List</h2>
+       <div className={`container mx-auto mt-15 px-4 py-8 ${darkMode ? "bg-black text-white" : ""}`}>
+      <div className={`rounded-lg ${darkMode ? "bg-black border border-gray-800 text-white" : "bg-white"}`}>
+         <div className={`px-6 py-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
+          darkMode ? "border-gray-700" : "border-gray-200"
+        }`}>
+         <h2 className={`text-2xl font-semibold ${darkMode ? "text-white" : "text-gray-800"}`}>Clients List</h2>
           <div className="flex flex-col sm:flex-row gap-2 sm:items-center w-full sm:w-auto">
             <Link
               to="/clients/add"

@@ -1,10 +1,10 @@
-
 import axios from "axios";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../Contexts/AuthContext";
 import Table from "../components/table";
 import Input from "../components/Input";
+import { useTheme } from "../Contexts/themes";
 
 export default function ProductList() {
   const [products, setProducts] = useState([]);
@@ -14,8 +14,10 @@ export default function ProductList() {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [search, setSearch] = useState("");
+
   const { isLoggedIN } = useAuth();
   const navigate = useNavigate();
+  const { darkMode } = useTheme();
   const token = localStorage.getItem("token") || sessionStorage.getItem("token");
 
   const fetchProducts = async () => {
@@ -67,7 +69,7 @@ export default function ProductList() {
       setError(null);
     } catch (error) {
       console.error("Error filtering products:", error);
-      setError("Failed to filter products. ");
+      setError("Failed to filter products.");
     }
   };
 
@@ -92,13 +94,12 @@ export default function ProductList() {
           fetchProducts();
         } else {
           const encodedSearch = encodeURIComponent(search.trim());
-      
-      const response = await axios.get(
-        `http://localhost:8080/products/search?name=${encodedSearch}&category=`,
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
+          const response = await axios.get(
+            `http://localhost:8080/products/search?name=${encodedSearch}&category=`,
+            {
+              headers: { Authorization: `Bearer ${token}` },
+            }
+          );
           setProducts(
             response.data.map((product) => ({
               id: product.id,
@@ -142,14 +143,22 @@ export default function ProductList() {
   }
 
   if (loading) {
-    return <div className="p-8 text-center text-gray-500">Loading...</div>;
+    return (
+      <div className={`p-8 text-center ${darkMode ? "text-gray-400" : "text-gray-500"}`}>
+        Loading...
+      </div>
+    );
   }
 
   return (
-    <div className="container mx-auto mt-15 px-4 py-8">
-      <div className="bg-white rounded-lg">
-        <div className="px-6 py-4 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h2 className="text-2xl font-semibold text-gray-800">Product List</h2>
+    <div className={`container mx-auto mt-15 px-4 py-8 ${darkMode ? "bg-black text-white" : ""}`}>
+      <div className={`rounded-lg ${darkMode ? "bg-black border border-gray-800" : "bg-white"}`}>
+        <div className={`px-6 py-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
+          darkMode ? "border-gray-700" : "border-gray-200"
+        }`}>
+          <h2 className={`text-2xl font-semibold ${darkMode ? "text-white" : "text-gray-800"}`}>
+            Product List
+          </h2>
           <div className="flex flex-col sm:flex-row gap-2 sm:items-center w-full sm:w-auto">
             <Input
               id="search"
@@ -171,12 +180,21 @@ export default function ProductList() {
         <div className="relative">
           <button
             onClick={() => setShowFilter(!showFilter)}
-            className="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded-md text-sm m-4"
+            className={`px-3 py-1 rounded-md text-sm m-4 ${
+              darkMode
+                ? "bg-gray-800 text-white hover:bg-gray-700"
+                : "bg-gray-200 text-gray-800 hover:bg-gray-300"
+            }`}
           >
             Filter
           </button>
+
           {showFilter && (
-            <div className="absolute z-10 mt-2 bg-white border border-gray-300 rounded-md shadow-lg p-4 space-y-2">
+            <div
+              className={`absolute z-10 mt-2 rounded-md shadow-lg p-4 space-y-2 ${
+                darkMode ? "bg-black border border-gray-700" : "bg-white border border-gray-300"
+              }`}
+            >
               <Input
                 id="minPrice"
                 name="minPrice"
@@ -204,7 +222,9 @@ export default function ProductList() {
         </div>
 
         {error && (
-          <div className="p-8 text-center text-red-500">{error}</div>
+          <div className="p-8 text-center text-red-500">
+            {error}
+          </div>
         )}
 
         <Table

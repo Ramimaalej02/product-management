@@ -4,10 +4,11 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../Contexts/AuthContext";
 import Table from "../components/table";
-
+import { useTheme } from "../Contexts/themes";
 export default function CategoryList() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+    const { darkMode } = useTheme();
   const [error, setError] = useState(null);
   const { isLoggedIN } = useAuth();
   const navigate = useNavigate();
@@ -83,10 +84,12 @@ export default function CategoryList() {
   }
 
   return (
-    <div className="container mx-auto mt-15 px-4 py-8">
-      <div className="bg-white rounded-lg">
-        <div className="px-6 py-4 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h2 className="text-2xl font-semibold text-gray-800">Categories</h2>
+      <div className={`container mx-auto mt-15 px-4 py-8 ${darkMode ? "bg-black text-white" : ""}`}>
+      <div className={`rounded-lg ${darkMode ? "bg-black border text-white border-gray-800" : "bg-white"}`}>
+         <div className={`px-6 py-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
+          darkMode ? "border-gray-700" : "border-gray-200"
+        }`}>
+         <h2 className={`text-2xl font-semibold ${darkMode ? "text-white" : "text-gray-800"}`}>Categories</h2>
           <div className="flex flex-col sm:flex-row gap-2 sm:items-center w-full sm:w-auto">
             <Link
               to="/categories/add"

@@ -4,14 +4,14 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../Contexts/AuthContext";
 import Table from "../components/table";
-import Input from "../components/Input";
-
+import { useTheme } from "../Contexts/themes";
 export default function Orders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { isLoggedIN, token } = useAuth();
   const navigate = useNavigate();
+  const {darkMode}=useTheme();
 
   useEffect(() => {
     if (!isLoggedIN) {
@@ -112,10 +112,12 @@ export default function Orders() {
   };
 
   return (
-    <div className="container mx-auto mt-15 px-4 py-8">
-      <div className="bg-white rounded-lg shadow">
-        <div className="px-6 py-4 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h2 className="text-2xl font-semibold text-gray-800">Orders List</h2>
+    <div className={`container mx-auto mt-15 px-4 py-8 ${darkMode ? "bg-black text-white" : ""}`}>
+      <div className={`rounded-lg ${darkMode ? "bg-black border text-white border-gray-800" : "bg-white"}`}>
+         <div className={`px-6 py-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
+          darkMode ? "border-gray-700" : "border-gray-200"
+        }`}>
+          <h2 className={`text-2xl font-semibold ${darkMode ? "text-white" : "text-gray-800"}`}>Orders List</h2>
           <Link
             to="/createorder"
             className="bg-green-600 hover:bg-green-700 py-2 px-4 text-white rounded-md text-sm transition duration-150"
